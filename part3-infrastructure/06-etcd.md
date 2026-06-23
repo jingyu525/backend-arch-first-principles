@@ -187,6 +187,8 @@ Redis Master挂掉
 5秒不可用
 ```
 
+> **💡 教学假设**：5 秒为典型估算值，实际时间取决于 `sentinel down-after-milliseconds` 配置、网络延迟和 Sentinel 数量。
+
 对于缓存：
 
 ```text
@@ -312,6 +314,8 @@ Commit
 任何时候
 集群状态一致
 ```
+
+> **💡 教学假设**：这里的「状态一致」指 committed state（已通过多数确认并提交的状态）。在 Raft 日志复制过程中，未 commit 的 log entry 在各节点间可能存在短暂的不一致窗口。
 
 ## 为什么Kubernetes选择Etcd
 
